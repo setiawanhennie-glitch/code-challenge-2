@@ -71,8 +71,8 @@ const swaggerDocument = {
             Thread: {
                 type: 'object',
                 properties: {
-                    id: { type: 'string', example: 'T101' },
-                    user_id: { type: 'string', example: 'U001' },
+                    id: { type: 'string', example: '1' },
+                    user_id: { type: 'string', example: '1' },
                     username: { type: 'string', example: 'johndoe' },
                     title: { type: 'string' },
                     content: { type: 'string' },
@@ -130,7 +130,7 @@ const swaggerDocument = {
                 tags: ['Users'],
                 summary: "View a user's public profile",
                 parameters: [
-                    { in: 'path', name: 'id', required: true, description: 'User ID', schema: { type: 'string', example: 'U001' } },
+                    { in: 'path', name: 'id', required: true, description: 'User ID', schema: { type: 'string', example: '1' } },
                 ],
                 responses: {
                     200: { description: 'User profile found' },
@@ -184,7 +184,7 @@ const swaggerDocument = {
                 tags: ['Threads'],
                 summary: 'View details of a specific thread',
                 parameters: [
-                    { in: 'path', name: 'id', required: true, description: 'Thread ID', schema: { type: 'string', example: 'T101' } },
+                    { in: 'path', name: 'id', required: true, description: 'Thread ID', schema: { type: 'string', example: '1' } },
                 ],
                 responses: {
                     200: { description: 'Thread details' },
@@ -221,7 +221,7 @@ const swaggerDocument = {
                 summary: 'Delete a thread (creator only)',
                 security: [{ bearerAuth: [] }],
                 parameters: [
-                    { in: 'path', name: 'id', required: true, description: 'Thread ID', schema: { type: 'string', example: 'T101' } },
+                    { in: 'path', name: 'id', required: true, description: 'Thread ID', schema: { type: 'string', example: '1' } },
                 ],
                 responses: {
                     200: { description: 'Thread deleted' },
