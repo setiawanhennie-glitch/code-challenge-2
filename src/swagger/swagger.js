@@ -30,9 +30,9 @@ const swaggerDocument = {
                 type: 'object',
                 required: ['username', 'email', 'password'],
                 properties: {
-                    username: { type: 'string', example: 'johndoe' },
+                    username: { type: 'string', minLength: 3, example: 'johndoe' },
                     email: { type: 'string', example: 'johndoe@example.com' },
-                    password: { type: 'string', example: 'secret123' },
+                    password: { type: 'string', minLength: 6, example: 'secret123' },
                 },
             },
             LoginRequest: {
@@ -49,6 +49,14 @@ const swaggerDocument = {
                 properties: {
                     title: { type: 'string', example: 'How do I set up environment variables in Node.js?' },
                     content: { type: 'string', example: 'I am new to backend development and confused about how to hide my API keys.' },
+                },
+            },
+            ThreadUpdateRequest: {
+                type: 'object',
+                description: 'Provide at least one field to update (title and/or content)',
+                properties: {
+                    title: { type: 'string', maxLength: 255, example: 'Updated: How do I use dotenv correctly?' },
+                    content: { type: 'string', example: 'Edited content after clarifying the question.' },
                 },
             },
             User: {
@@ -193,7 +201,11 @@ const swaggerDocument = {
                 ],
                 requestBody: {
                     required: true,
-                    content: { 'application/json': { schema: { $ref: '#/components/schemas/ThreadRequest' } } },
+                    content: {
+                        'application/json': {
+                            schema: { $ref: '#/components/schemas/ThreadUpdateRequest' },
+                        },
+                    },
                 },
                 responses: {
                     200: { description: 'Thread updated' },
